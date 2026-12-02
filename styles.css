@@ -1,0 +1,262 @@
+/* ===== Variables and base ===== */
+
+:root{
+    --bg: #0a0e14;
+    --sidebar: #0f1620;
+    --card: #141d2b;
+    --accent: #00e5ff;
+    --accent-2: #ff8a00;
+    --text: #e6f1ff;
+    --muted: #7d8fa6;
+    --line: #1f2d40;
+    --panel: #172a47;
+}
+
+body{
+    background: var(--bg);
+    color: var(--text);
+}
+
+a{
+    text-decoration: none;
+}
+
+.description{
+    color: var(--muted);
+}
+
+
+/* ===== Page layout ===== */
+
+.container{
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    grid-template-rows: 200px 1fr;
+    gap: 5px;
+}
+
+.header{
+    grid-area: 1 / 2 / 2 / 3;
+    display: grid;
+    grid-template-rows: 1fr 2fr;
+    padding: 10px;
+}
+
+.sidebar{
+    grid-area: 1 / 1 / 3 / 2;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.content{
+    grid-area: 2 / 2 / 3 / 3;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 10px;
+}
+
+
+/* ===== Icons ===== */
+
+.link .icon{
+    width: 40px;
+}
+
+.profileRow .profile > .icon{
+    width: 64px;
+    align-self: center;
+    border: 3px solid var(--accent);
+}
+
+.trending .card .icon{
+    width: 48px;
+}
+
+.link .icon,
+.trending .card .icon{
+    filter: invert(1);
+}
+
+
+/* ===== Sidebar ===== */
+
+.sidebar{
+    background: var(--sidebar);
+}
+
+.logo{
+    width: 40px;
+    filter: invert(1);
+}
+
+.sidebar .link{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 24px;
+}
+
+.sidebar a{
+    color: var(--text);
+    text-decoration: none;
+}
+
+.sidebar a{
+    font-size: 1.6rem;
+}
+
+.sidebar a:hover{
+    color: var(--accent);
+}
+
+
+/* ===== Header: search ===== */
+
+.header .searchRow{
+    grid-row: 1;
+}
+
+.searchbar{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 500px;
+}
+
+.searchIcon{
+    width: 36px;
+    filter: invert(1);
+}
+
+.searchbar input{
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--line);
+}
+
+.searchbar input{
+    flex: 1;
+    font-size: 1.3rem;
+    padding: 10px 16px;
+    border-radius: 8px;
+}
+
+
+/* ===== Header: profile ===== */
+
+.header .profileRow{
+    grid-row: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.profileRow .profile{
+    display: flex;
+    gap: 10px;
+}
+
+.profile .text .description{
+    margin-bottom: 2px;
+}
+
+.profile .text .username{
+    margin-top: 0;
+}
+
+
+/* ===== Header: buttons ===== */
+
+.buttons button{
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    padding: 6px 16px;
+    cursor: pointer;
+}
+
+.buttons button:hover{
+    box-shadow: 0 0 8px var(--accent);
+}
+
+.buttons .new{
+    color: var(--accent-2);
+    border-color: var(--accent-2);
+}
+
+.buttons .new:hover{
+    box-shadow: 0 0 8px var(--accent-2);
+}
+
+
+/* ===== Section headings ===== */
+
+.sectionHeader{
+    font-weight: 100;
+    font-size: 36px;
+}
+
+.sectionHeader,
+.username{
+    font-family: "Orbitron", sans-serif;
+}
+
+
+/* ===== Cards ===== */
+
+.cards{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 10px;
+    background: var(--panel);
+    border-radius: 12px;
+}
+
+.projects .cards{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 1fr;
+}
+
+.cards .card{
+    padding: 5px;
+}
+
+.card,
+.cards .card{
+    background: var(--card);
+    color: var(--text);
+    border: none;
+    border-left: 5px solid var(--accent);
+    padding-left: 10px;
+}
+
+.anouncements .cards .card,
+.trending .cards .card{
+    width: 100%;
+}
+
+
+/* ===== Projects, announcements and trending ===== */
+
+.projects{
+    grid-column: 1;
+    gap: 10px;
+    padding: 10px;
+}
+
+.anouncements{
+    grid-column: 2;
+}
+
+.trending{
+    grid-column: 2;
+}
